@@ -8,7 +8,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SLAVE_AAPT_TIMEOUT: 30
     steps:
+      - name: Instalar librerías de 32 bits para aapt antiguo
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo apt-get update
+          sudo apt-get install -y libc6:i386 libstdc++6:i386 zlib1g:i386
+
       - name: Descargar aMuleRemote
         uses: actions/checkout@v4
 
