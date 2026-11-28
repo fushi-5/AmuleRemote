@@ -5,6 +5,9 @@ on:
     branches: [ "master" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -32,7 +35,7 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Instalar SDK Android API 22
+      - name: Instalar SDK Android API 22 y 23
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-22" "platforms;android-23" "build-tools;22.0.1"
 
@@ -51,9 +54,26 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDevDebug
+          cp app/build/outputs/apk/app-dev-debug.apk aMuleRemote-2.3.3-2.4-darkmode.apk
 
-      - name: Subir APK generado
+      - name: Subir APK a Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: aMuleRemote-2.3.3-2.4
-          path: app/build/outputs/apk/app-dev-debug.apk
+          name: aMuleRemote-2.3.3-2.4-darkmode
+          path: aMuleRemote-2.3.3-2.4-darkmode.apk
+
+      - name: Publicar nueva Release en GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1-darkmode
+          name: "aMule Remote v1.1 (aMule 2.3.3/2.4 + Modo Oscuro)"
+          body: |
+            ### Novedades de esta versión
+            * **Soporte completo para aMule 2.3.3 y 2.4** (contadores de 128 bits y protocolo EC corregido).
+            * **Selector de tema en Ajustes**: elige entre *Automático (sistema)*, *Modo claro* y *Modo oscuro*.
+
+            ### Instalación en Android 14 / 15+
+            ```bash
+            adb install --bypass-low-target-sdk-block aMuleRemote-2.3.3-2.4-darkmode.apk
+            ```
+          files: aMuleRemote-2.3.3-2.4-darkmode.apk
