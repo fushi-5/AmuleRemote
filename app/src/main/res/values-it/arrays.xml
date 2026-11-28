@@ -20,7 +20,7 @@
     <string-array name="settings_server_version_description">
         <item >da 2.2.0 a 2.2.6</item>
         <item >2.3.1rc1</item>
-        <item >2.3.1</item>
+        <item >2.3.3 / 2.4</item>
     </string-array>
     <string-array name="search_search_type_description">
         <item >Locale</item>

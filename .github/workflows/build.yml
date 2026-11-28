@@ -1,0 +1,45 @@
+name: Compilar APK aMule 2.3.3 / 2.4
+
+on:
+  push:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar aMuleRemote
+        uses: actions/checkout@v4
+
+      - name: Descargar JavaaMuleEC parcheado
+        uses: actions/checkout@v4
+        with:
+          repository: fushi-5/JavaaMuleEC
+          path: JavaaMuleEC
+
+      - name: Configurar JDK 8
+        uses: actions/setup-java@v4
+        with:
+          java-version: '8'
+          distribution: 'temurin'
+
+      - name: Compilar e instalar JavaaMuleEC en Maven local
+        run: |
+          cd JavaaMuleEC
+          mvn install -Dmaven.test.skip=true -Dproject.build.sourceEncoding=ISO-8859-1
+
+      - name: Instalar SDK Android API 22
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-22" "build-tools;22.0.1"
+
+      - name: Compilar APK DevDebug
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDevDebug
+
+      - name: Subir APK generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: aMuleRemote-2.3.3-2.4
+          path: app/build/outputs/apk/app-dev-debug.apk

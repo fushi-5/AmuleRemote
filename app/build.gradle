@@ -65,11 +65,11 @@ def getDate() {
 }
 
 repositories {
+    mavenLocal()
+    maven { url "https://dl.google.com/dl/android/maven2/" }
     mavenCentral()
-    maven {
-        url "https://dl.dropboxusercontent.com/u/15068406/iukonline-mvn-repository/"
-    }
 }
+
 
 configurations.all {
     resolutionStrategy {
