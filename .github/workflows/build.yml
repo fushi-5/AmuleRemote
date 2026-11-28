@@ -18,7 +18,17 @@ jobs:
           repository: fushi-5/JavaaMuleEC
           path: JavaaMuleEC
 
-      - name: Configurar JDK 8
+      - name: Configurar JDK 17 para sdkmanager
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Instalar SDK Android API 22
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-22" "build-tools;22.0.1"
+
+      - name: Configurar JDK 8 para compilar
         uses: actions/setup-java@v4
         with:
           java-version: '8'
@@ -28,10 +38,6 @@ jobs:
         run: |
           cd JavaaMuleEC
           mvn install -Dmaven.test.skip=true -Dproject.build.sourceEncoding=ISO-8859-1
-
-      - name: Instalar SDK Android API 22
-        run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-22" "build-tools;22.0.1"
 
       - name: Compilar APK DevDebug
         run: |
