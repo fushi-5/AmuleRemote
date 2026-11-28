@@ -18,8 +18,9 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 22
+    compileSdkVersion 23
     buildToolsVersion "22.0.1"
+    useLibrary "org.apache.http.legacy"
 
     defaultConfig {
         applicationId "com.iukonline.amule.android.amuleremote"
@@ -81,8 +82,8 @@ configurations.all {
 
 dependencies {
     compile ('com.iukonline.amule:JavaAmuleEC:0.5.1-SNAPSHOT') { changing = true ; }
-    compile 'com.android.support:appcompat-v7:22.2.1'
-    compile 'com.android.support:design:22.2.1'
+    compile 'com.android.support:appcompat-v7:23.4.0'
+    compile 'com.android.support:design:23.4.0'
     compile 'ch.acra:acra:4.5.0'
     compile 'com.google.android.gms:play-services-ads:7.5.0'
     compile 'de.keyboardsurfer.android.widget:crouton:1.8.5@aar'

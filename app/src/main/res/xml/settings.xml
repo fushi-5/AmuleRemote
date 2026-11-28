@@ -21,6 +21,15 @@
 
     <PreferenceCategory android:title="@string/settings_label_server" android:key="amule_server">
    	</PreferenceCategory>
+        <PreferenceCategory android:key="amule_appearance" android:title="Apariencia">
+        <ListPreference
+            android:key="amule_client_theme"
+            android:title="Tema de la aplicación"
+            android:summary="Elegir entre modo claro, modo oscuro o automático"
+            android:defaultValue="system"
+            android:entries="@array/settings_theme_entries"
+            android:entryValues="@array/settings_theme_values" />
+    </PreferenceCategory>
     <PreferenceCategory android:key="amule_client" android:title="@string/settings_label_client">
         <CheckBoxPreference
             android:key="amule_client_autorefresh"

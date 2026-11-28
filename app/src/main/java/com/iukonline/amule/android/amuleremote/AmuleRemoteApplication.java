@@ -26,6 +26,7 @@ import android.os.Build;
 import android.os.DropBoxManager;
 import android.preference.PreferenceManager;
 import android.support.v4.app.FragmentManager;
+import android.support.v7.app.AppCompatDelegate;
 import android.widget.Toast;
 
 import com.iukonline.amule.android.amuleremote.helpers.SettingsHelper;
@@ -301,6 +302,30 @@ public class AmuleRemoteApplication extends Application {
     }
 
 
+    public void applyThemeSetting() {
+        String theme = mSettings.getString("amule_client_theme", "system");
+        if ("light".equals(theme)) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+        } else if ("dark".equals(theme)) {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+        } else {
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+        }
+        if (mOnTopActivity != null) {
+            mOnTopActivity.recreate();
+        }
+    }
+
+    private final SharedPreferences.OnSharedPreferenceChangeListener mThemeListener =
+        new SharedPreferences.OnSharedPreferenceChangeListener() {
+            @Override
+            public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
+                if ("amule_client_theme".equals(key)) {
+                    applyThemeSetting();
+                }
+            }
+        };
+
     @Override
     public void onCreate() {
 
@@ -326,6 +351,8 @@ public class AmuleRemoteApplication extends Application {
         }
 
         mSettings = PreferenceManager.getDefaultSharedPreferences(this);
+        mSettings.registerOnSharedPreferenceChangeListener(mThemeListener);
+        applyThemeSetting();
         mSettingsHelper = new SettingsHelper(mSettings);
         normalizeSettings();
         refreshServerSettings();

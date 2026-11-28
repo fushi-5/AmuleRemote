@@ -34,7 +34,7 @@ jobs:
 
       - name: Instalar SDK Android API 22
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-22" "build-tools;22.0.1"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-22" "platforms;android-23" "build-tools;22.0.1"
 
       - name: Configurar JDK 8 para compilar
         uses: actions/setup-java@v4
