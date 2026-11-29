@@ -20,10 +20,20 @@ android {
         versionName "0.6"
     }
 
+    signingConfigs {
+        release {
+            storeFile file("../my-release-key.jks")
+            storePassword 'tu_password'
+            keyAlias 'amuleremote'
+            keyPassword 'tu_password'
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.txt'
+            signingConfig signingConfigs.release
         }
         debug {
             debuggable true
