@@ -5,6 +5,7 @@
 apply plugin: 'com.android.application'
 
 android {
+    namespace "com.iukonline.amule.android.amuleremote"
     compileSdk 35
 
     flavorDimensions "version"
