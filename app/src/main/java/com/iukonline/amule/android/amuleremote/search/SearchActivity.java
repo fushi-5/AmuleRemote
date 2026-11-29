@@ -18,15 +18,19 @@
 package com.iukonline.amule.android.amuleremote.search;
 
 import android.content.Intent;
+import android.graphics.Insets;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
+import android.view.View;
 
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.core.view.MenuItemCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.iukonline.amule.android.amuleremote.AmuleRemoteApplication;
@@ -77,6 +81,12 @@ public class SearchActivity extends AppCompatActivity implements AlertDialogList
         if (DEBUG) Log.d(TAG, "SearchActivity.onCreate: Calling setContentView");
         setContentView(R.layout.act_search);
         if (DEBUG) Log.d(TAG, "SearchActivity.onCreate: Back from setContentView");
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         getSupportActionBar().setTitle(R.string.search_title);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -169,10 +179,8 @@ public class SearchActivity extends AppCompatActivity implements AlertDialogList
             if (lastSearch != null && (lastSearch.mSearchStatus == ECSearchStatus.STARTING || lastSearch.mSearchStatus == ECSearchStatus.RUNNING)) {
                 if (mIsProgressShown) {
                     MenuItemCompat.setActionView(refreshItem, R.layout.part_refresh_progress);
-                    //refreshItem.setActionView(R.layout.part_refresh_progress);
                 } else {
                     MenuItemCompat.setActionView(refreshItem, null);
-                    //refreshItem.setActionView(null);
                 }
                 refreshItem.setVisible(true);
             } else {
@@ -215,7 +223,7 @@ public class SearchActivity extends AppCompatActivity implements AlertDialogList
         
     }
     
-    @SuppressWarnings("ConstantConditions") // IntelliJ was failing code inspection on mApp nullable
+    @SuppressWarnings("ConstantConditions")
     private void startSearchTask(SearchContainer s) {
         if (mApp != null && DEBUG) Log.d(TAG, "SearchActivity.startSearchTask: Adding search");
 
@@ -242,7 +250,6 @@ public class SearchActivity extends AppCompatActivity implements AlertDialogList
             
             mApp.mECHelper.executeTask(t, mode);
         } else {
-            // We are doing something else to keep connection alive... 
             GetCategoriesAsyncTask t = (GetCategoriesAsyncTask) mApp.mECHelper.getNewTask(GetCategoriesAsyncTask.class);
             mApp.mECHelper.executeTask(t, mode);
 
