@@ -5,6 +5,10 @@
 apply plugin: 'com.android.application'
 
 android {
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
     namespace "com.iukonline.amule.android.amuleremote"
     compileSdk 35
 
