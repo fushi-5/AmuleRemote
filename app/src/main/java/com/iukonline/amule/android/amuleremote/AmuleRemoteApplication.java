@@ -433,6 +433,7 @@ public class AmuleRemoteApplication extends Application {
                 if (currVersion < 14) sb.append(getResources().getString(R.string.dialog_whats_new_features_14));
                 if (currVersion < 18) sb.append("\n" + getResources().getString(R.string.dialog_whats_new_features_18));
                 if (currVersion < 20) sb.append("\n" + getResources().getString(R.string.dialog_whats_new_features_20));
+                if (currVersion < 21) sb.append("\n" + getResources().getString(R.string.dialog_whats_new_features_21));
                 WhatsNewDialogFragment d = WhatsNewDialogFragment.newInstance(getResources().getString(R.string.dialog_whats_new_welcome, mVersionName), sb.toString());
                 d.show(fm, TAG_DIALOG_WHATS_NEW);
                 SharedPreferences.Editor e = mSettings.edit();

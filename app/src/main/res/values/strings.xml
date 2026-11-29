@@ -160,10 +160,12 @@
 	<string name="stats_status_connecting">Connecting</string>
 	<string name="dialog_start_search">aMule do not support multiple concurrent searches from remote GUIs. Starting this search will stop the one currently running. Do you want to continue?</string>
 	<string name="search_title">Searches</string>
-	<string name="dialog_whats_new_welcome">Welcome to aMule Remote %s!</string>
+	<string name="dialog_whats_new_welcome">Welcome to aMule Remote 1.0 Mod!</string>
 	<string name="dialog_whats_new_whats_new">What\'s new:</string>
 	<string name="dialog_whats_new_features_14">Search feature is finally available (only for aMule 2.3.1)!</string>
 	<string name="dialog_whats_new_features_18">Italian localization</string>
+	<string name="dialog_whats_new_features_20">New layout\nMultiple aMule PC support\nChange category to download support</string>
+	<string name="dialog_whats_new_features_21">No ads (AdMob and trackers removed)\nCompatible with Android 14 / 15 / 16 (SDK 35, AndroidX)\nLocal HTTP connection enabled for modern servers\nImproved interface and stability</string>
 	<string name="menu_opt_reset_app_version_info">Reset app version info</string>
 	<string name="menu_search_details_opt_sort_sources">Sources</string>
 	<string name="menu_search_details_opt_sort_sources_complete">Complete sources</string>
