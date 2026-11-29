@@ -1,31 +1,21 @@
 /*
  * Copyright (c) 2015. Gianluca Vegetti
- * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
 apply plugin: 'com.android.application'
 
 android {
+    // Usamos el SDK 23 que sabemos que tienes instalado
     compileSdkVersion 23
     buildToolsVersion "22.0.1"
     useLibrary "org.apache.http.legacy"
 
     defaultConfig {
         applicationId "com.iukonline.amule.android.amuleremote"
-        minSdkVersion 8
-        targetSdkVersion 21
+        // Mantenemos el mínimo en 24 para que tu móvil lo acepte
+        minSdkVersion 24
+        // Subimos el target a 24 para que el móvil no lo bloquee
+        targetSdkVersion 24
         versionCode 20
         versionName "0.6"
     }
@@ -37,22 +27,18 @@ android {
         }
         debug {
             debuggable true
-
         }
     }
 
     productFlavors {
-
         dev {
             applicationId "com.iukonline.amule.android.amuleremote.dev"
             versionName "0.6-DEV-" + getDate()
         }
-
         snapshot {
             applicationId "com.iukonline.amule.android.amuleremote.snapshot"
             versionName "0.6-SNAPSHOT-" + getDate()
         }
-
         target {
             applicationId "com.iukonline.amule.android.amuleremote"
         }
@@ -71,21 +57,20 @@ repositories {
     mavenCentral()
 }
 
-
 configurations.all {
     resolutionStrategy {
         cacheDynamicVersionsFor 0, 'seconds'
         cacheChangingModulesFor 0, "seconds"
     }
-
 }
 
 dependencies {
+    // Usamos 'compile' porque este Gradle es muy viejo
     compile ('com.iukonline.amule:JavaAmuleEC:0.5.1-SNAPSHOT') { changing = true ; }
     compile 'com.android.support:appcompat-v7:23.4.0'
     compile 'com.android.support:design:23.4.0'
     compile 'ch.acra:acra:4.5.0'
-    compile 'com.google.android.gms:play-services-ads:7.5.0'
+    // LA LÍNEA DE PUBLICIDAD HA SIDO ELIMINADA DE AQUÍ
     compile 'de.keyboardsurfer.android.widget:crouton:1.8.5@aar'
     compile 'com.github.machinarius:preferencefragment:0.1.1'
     compile 'com.jakewharton:butterknife:6.1.0'
