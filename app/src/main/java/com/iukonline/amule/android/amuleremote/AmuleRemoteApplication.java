@@ -25,9 +25,10 @@ import android.content.pm.PackageManager.NameNotFoundException;
 import android.os.Build;
 import android.os.DropBoxManager;
 import android.preference.PreferenceManager;
-import android.support.v4.app.FragmentManager;
-import android.support.v7.app.AppCompatDelegate;
 import android.widget.Toast;
+
+import androidx.fragment.app.FragmentManager;
+import androidx.appcompat.app.AppCompatDelegate;
 
 import com.iukonline.amule.android.amuleremote.helpers.SettingsHelper;
 import com.iukonline.amule.android.amuleremote.helpers.UpdateChecker;

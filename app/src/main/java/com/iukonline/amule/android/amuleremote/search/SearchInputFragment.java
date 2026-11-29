@@ -20,7 +20,6 @@ package com.iukonline.amule.android.amuleremote.search;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -33,6 +32,8 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+
+import androidx.fragment.app.Fragment;
 
 import com.iukonline.amule.android.amuleremote.AmuleRemoteApplication;
 import com.iukonline.amule.android.amuleremote.BuildConfig;
@@ -276,86 +277,4 @@ public class SearchInputFragment extends Fragment {
         long availability;
         try {
             minSize = Long.parseLong(mMinSizeEdit.getEditableText().toString());
-            for (int i = 0; i < mMinSizeDimSpinner.getSelectedItemPosition(); i++) minSize *= 1024L;
-            if (minSize > 0L) s.mMinSize = minSize;
-        } catch (NumberFormatException e) {
-            // Do Nothing
-        }
-        try {
-            maxSize = Long.parseLong(mMaxSizeEdit.getEditableText().toString());
-            for (int i = 0; i < mMaxSizeDimSpinner.getSelectedItemPosition(); i++) maxSize *= 1024L;
-            if (maxSize > 0) s.mMaxSize = maxSize;
-        } catch (NumberFormatException e) {
-            // Do Nothing
-        }
-        try {
-            availability = Long.parseLong(mAvailabilityEdit.getEditableText().toString());
-            if (availability > 0) s.mAvailability = availability;
-        } catch (NumberFormatException e) {
-            // Do Nothing
-        }
-
-        // Hide softkeyboard on click
-        InputMethodManager imm = (InputMethodManager) getActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
-        imm.hideSoftInputFromWindow(mFileNameEdit.getWindowToken(), 0);
-
-        if (DEBUG) Log.d(TAG, "SearchInputFragment.doSearch: Starting search");
-        ((SearchInputFragmentContainer) getActivity()).startSearch(s);
-    }
-
-
-
-    public void setInputFields(SearchContainer s) {
-        if (s != null) {
-            int minSizeDim = 0;
-            while (s.mMinSize / Math.pow(1024, minSizeDim ) > 0) {
-                minSizeDim++;
-            }
-            int maxSizeDim = 0;
-            while (s.mMaxSize / Math.pow(1024, maxSizeDim ) > 0) {
-                maxSizeDim++;
-            }
-            
-            
-            int fileType = 0;
-            if (s.mType == null || s.mType.length() == 0) {
-                fileType = 0;
-            } else if (s.mType.equals("Arc")) {
-                fileType = 1;
-            } else if (s.mType.equals("Audio")) {
-                fileType = 2;
-            } else if (s.mType.equals("Iso")) {
-                fileType = 3;
-            } else if (s.mType.equals("Image")) {
-                fileType = 4;
-            } else if (s.mType.equals("Pro")) {
-                fileType = 5;
-            } else if (s.mType.equals("Doc")) {
-                fileType = 6;
-            } else if (s.mType.equals("Video")) {
-                fileType = 7;
-            } 
-            
-            String minSize = s.mMinSize < 0 ? "" : Integer.toString((int) (s.mMinSize / Math.pow(1024, minSizeDim)));
-            String maxSize = s.mMaxSize < 0 ? "" : Integer.toString((int) (s.mMaxSize / Math.pow(1024, maxSizeDim)));
-            String availability = s.mAvailability < 0 ? "" : Long.toString(s.mAvailability);
-            
-            setInputFields(s.mFileName, (int) s.mSearchType, fileType, s.mExtension, minSize, minSizeDim, maxSize, maxSizeDim, availability);
-
-        } else {
-            setInputFields("", (int) mApp.mSettings.getLong(AmuleRemoteApplication.AC_SETTING_SEARCH_TYPE, 0), 0, "", "", 0, "", 0, "");
-        }
-    }
-    
-    public void setInputFields(String fileName, int searchType, int fileType, String extension, String minSize, int minSizeDim, String maxSize, int maxSizeDim, String availability) {
-        if (mFileNameEdit != null) mFileNameEdit.setText(fileName);
-        if (mTypeSpinner != null) mTypeSpinner.setSelection(searchType);
-        if (mFileTypeSpinner != null) mFileTypeSpinner.setSelection(fileType);
-        if (mExtensionEdit != null) mExtensionEdit.setText(extension);
-        if (mMinSizeEdit != null) mMinSizeEdit.setText(minSize);
-        if (mMinSizeDimSpinner != null) mMinSizeDimSpinner.setSelection(minSizeDim);
-        if (mMaxSizeEdit != null) mMaxSizeEdit.setText(maxSize);
-        if (mMaxSizeDimSpinner != null) mMaxSizeDimSpinner.setSelection(maxSizeDim);
-        if (mAvailabilityEdit != null) mAvailabilityEdit.setText(availability);
-    }
-}
+            for (int i = 0; i
