@@ -7,6 +7,8 @@ apply plugin: 'com.android.application'
 android {
     compileSdk 35
 
+    flavorDimensions "version"
+
     defaultConfig {
         applicationId "com.iukonline.amule.android.amuleremote"
         minSdk 23
@@ -37,14 +39,17 @@ android {
 
     productFlavors {
         dev {
+            dimension "version"
             applicationId "com.iukonline.amule.android.amuleremote.dev"
             versionName "0.6-DEV-" + getDate()
         }
         snapshot {
+            dimension "version"
             applicationId "com.iukonline.amule.android.amuleremote.snapshot"
             versionName "0.6-SNAPSHOT-" + getDate()
         }
         target {
+            dimension "version"
             applicationId "com.iukonline.amule.android.amuleremote"
         }
     }
