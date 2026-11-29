@@ -73,9 +73,6 @@ import com.iukonline.amule.ec.ECConnState;
 import com.iukonline.amule.ec.ECStats;
 import com.iukonline.amule.ec.ECUtils;
 
-import butterknife.ButterKnife;
-import butterknife.InjectView;
-
 
 public class DlQueueActivity extends AppCompatActivity implements AlertDialogListener, ClientStatusWatcher, DlQueueFragmentContainer, ECStatsWatcher, CategoriesWatcher, RefreshingActivity, UpdatesWatcher  {
     private final static String TAG = AmuleRemoteApplication.AC_LOGTAG;
@@ -109,11 +106,11 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
     
     MenuItem debugOptionsItem;
     
-    @InjectView(R.id.main_dl_rate)TextView mTextDlRate;
-    @InjectView(R.id.main_ul_rate) TextView mTextUlRate;
-    @InjectView(R.id.main_edonkey_status) TextView mTextEDonkeyStatus;
-    @InjectView(R.id.main_kad_status) TextView mTextKADStatus;
-    @InjectView(R.id.main_conn_bar) View mViewConnBar;
+    TextView mTextDlRate;
+    TextView mTextUlRate;
+    TextView mTextEDonkeyStatus;
+    TextView mTextKADStatus;
+    View mViewConnBar;
 
     ActionBar mActionBar;
     ActionBar.OnNavigationListener mNavigationListener;
@@ -143,7 +140,12 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
         if (DEBUG) Log.d(TAG, "DlQueueActivity.onCreate: Calling setContentView");
         setContentView(R.layout.act_dlqueue);
         if (DEBUG) Log.d(TAG, "DlQueueActivity.onCreate: back from setContentView");
-        ButterKnife.inject(this);
+
+        mTextDlRate = findViewById(R.id.main_dl_rate);
+        mTextUlRate = findViewById(R.id.main_ul_rate);
+        mTextEDonkeyStatus = findViewById(R.id.main_edonkey_status);
+        mTextKADStatus = findViewById(R.id.main_kad_status);
+        mViewConnBar = findViewById(R.id.main_conn_bar);
 
         mActionBar = getSupportActionBar();
         createNavigation();
@@ -813,18 +815,20 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
     }
 
     static class NavViewHolder {
-        @InjectView(R.id.part_nav_server_text) TextView mServerText;
-        @InjectView(R.id.part_nav_category_text) TextView mCategoryText;
+        TextView mServerText;
+        TextView mCategoryText;
         public NavViewHolder(View view) {
-            ButterKnife.inject(this, view);
+            mServerText = view.findViewById(R.id.part_nav_server_text);
+            mCategoryText = view.findViewById(R.id.part_nav_category_text);
         }
     }
 
     static class NavViewDropDownHolder {
-        @InjectView(R.id.part_nav_dropdown_text) TextView mNavText;
-        @InjectView(R.id.part_nav_dropdown_cat_box) ImageView mNavCatBox;
+        TextView mNavText;
+        ImageView mNavCatBox;
         public NavViewDropDownHolder(View view) {
-            ButterKnife.inject(this, view);
+            mNavText = view.findViewById(R.id.part_nav_dropdown_text);
+            mNavCatBox = view.findViewById(R.id.part_nav_dropdown_cat_box);
         }
     }
 
