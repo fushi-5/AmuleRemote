@@ -132,6 +132,7 @@
 	This product includes software developed at\n
 	ACRA ( http://acra.googlecode.com/ ).\n
 	</string>
+	<string name="about_dialog_mod_credit">Mod &amp; Android 14/15/16 Port by fushi-5 - https://github.com/fushi-5/aMuleRemote</string>
 	<string name="error_unexpected">Wow! Something really unexpected just happened. Please contact amuleremote@iukonline.com if you want to help in avoiding this in the future. In the meanwhile, connection will be reset.</string>
 	<string name="error_server">aMule server retuned an error</string>
 	<string name="error_client">Error building request</string>
@@ -173,7 +174,7 @@
 	<string name="menu_search_input_opt_hide_advanced_params">Hide extended parameters</string>
 	<string name="menu_search_input_opt_clear_input_form">Clear search parameters</string>
 	<string name="menu_opt_debug">Debug options</string>
-	<string name="url_help">http://www.iukonline.com/my-geek-activities/amule-remote/amule-remote-f-a-q/</string>
+	<string name="url_help">https://github.com/fushi-5/aMuleRemote</string>
 	<string name="dialog_search_not_available_title">Search not available</string>
 	<string name="dialog_search_not_available_message">Sorry, search feature is currently available only for aMule 2.3.1. :-(</string>
 	<string name="search_no_results">Search found no matching file.</string>

@@ -14,8 +14,8 @@ android {
         applicationId "com.iukonline.amule.android.amuleremote"
         minSdk 23
         targetSdk 35
-        versionCode 20
-        versionName "0.6"
+        versionCode 21
+        versionName "1.0.0"
         useLibrary 'org.apache.http.legacy'
     }
 
@@ -47,12 +47,12 @@ android {
         dev {
             dimension "version"
             applicationId "com.iukonline.amule.android.amuleremote.dev"
-            versionName "0.6-DEV-" + getDate()
+            versionName "1.0.0-DEV-" + getDate()
         }
         snapshot {
             dimension "version"
             applicationId "com.iukonline.amule.android.amuleremote.snapshot"
-            versionName "0.6-SNAPSHOT-" + getDate()
+            versionName "1.0.0-SNAPSHOT-" + getDate()
         }
         target {
             dimension "version"
