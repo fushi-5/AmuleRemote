@@ -22,9 +22,13 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.View;
 
 import com.iukonline.amule.android.amuleremote.AmuleRemoteApplication;
 import com.iukonline.amule.android.amuleremote.BuildConfig;
@@ -61,7 +65,17 @@ public class ServerSettingsActivity extends AppCompatActivity implements SharedP
         super.onCreate(savedInstanceState);
         mApp = (AmuleRemoteApplication) getApplication();
         setContentView(R.layout.act_server_settings);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        View root = findViewById(R.id.root);
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            androidx.core.graphics.Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         if (savedInstanceState != null) {
             mServerIndex = savedInstanceState.getInt(BUNDLE_PARAM_SERVER_INDEX, -1);
@@ -69,7 +83,7 @@ public class ServerSettingsActivity extends AppCompatActivity implements SharedP
         } else {
             Intent i = getIntent();
             if (i == null) {
-                finish(); // This should never happen...
+                finish();
                 return;
             }
             mServerIndex = i.getIntExtra(BUNDLE_PARAM_SERVER_INDEX, -1);
@@ -95,7 +109,7 @@ public class ServerSettingsActivity extends AppCompatActivity implements SharedP
 
             getSupportFragmentManager()
                 .beginTransaction()
-                .add(R.id.server_settings_frag_settings, ServerSettingsFragment.newInstance(mServerIndex))
+                .replace(R.id.settings_container, ServerSettingsFragment.newInstance(mServerIndex))
                 .commit();
 
         }
