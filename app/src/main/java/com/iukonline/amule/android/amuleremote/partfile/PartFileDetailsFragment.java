@@ -43,9 +43,6 @@ import org.joda.time.format.DateTimeFormat;
 
 import java.util.Date;
 
-import butterknife.ButterKnife;
-import butterknife.InjectView;
-
 public class PartFileDetailsFragment extends Fragment implements ECPartFileWatcher {
 
     private final static String TAG = AmuleRemoteApplication.AC_LOGTAG;
@@ -55,19 +52,19 @@ public class PartFileDetailsFragment extends Fragment implements ECPartFileWatch
     ECPartFile mPartFile;
     AmuleRemoteApplication mApp;
 
-    @InjectView(R.id.partfile_detail_status) TextView mStatusText;
-    @InjectView(R.id.partfile_detail_priority) TextView mPriorityText;
-    @InjectView(R.id.partfile_detail_filename) TextView mFileNameText;
-    @InjectView(R.id.partfile_detail_category) TextView mCategoryText;
-    @InjectView(R.id.partfile_detail_link) TextView mLinkText;
-    @InjectView(R.id.partfile_detail_done) TextView mDoneText;
-    @InjectView(R.id.partfile_detail_size) TextView mSizeText;
-    @InjectView(R.id.partfile_detail_remaining) TextView mRemainingText;
-    @InjectView(R.id.partfile_detail_lastseencomplete) TextView mLastSeenText;
-    @InjectView(R.id.partfile_detail_sources_available) TextView mSourcesAvailableText;
-    @InjectView(R.id.partfile_detail_sources_active) TextView mSourcesActiveText;
-    @InjectView(R.id.partfile_detail_sources_a4af) TextView mSourcesA4AFText;
-    @InjectView(R.id.partfile_detail_sources_notcurrent) TextView mSourcesNotCurrentText;
+    TextView mStatusText;
+    TextView mPriorityText;
+    TextView mFileNameText;
+    TextView mCategoryText;
+    TextView mLinkText;
+    TextView mDoneText;
+    TextView mSizeText;
+    TextView mRemainingText;
+    TextView mLastSeenText;
+    TextView mSourcesAvailableText;
+    TextView mSourcesActiveText;
+    TextView mSourcesA4AFText;
+    TextView mSourcesNotCurrentText;
 
 
     @Override
@@ -84,18 +81,23 @@ public class PartFileDetailsFragment extends Fragment implements ECPartFileWatch
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         if (container == null) {
-            // We have different layouts, and in one of them this
-            // fragment's containing frame doesn't exist.  The fragment
-            // may still be created from its saved state, but there is
-            // no reason to try to create its view hierarchy because it
-            // won't be displayed.  Note this is not needed -- we could
-            // just run the code below, where we would create and return
-            // the view hierarchy; it would just never be used.
-            //return null;
+            return null;
         }
 
         View v = inflater.inflate(R.layout.frag_partfile_details, container, false);
-        ButterKnife.inject(this, v);
+        mStatusText = v.findViewById(R.id.partfile_detail_status);
+        mPriorityText = v.findViewById(R.id.partfile_detail_priority);
+        mFileNameText = v.findViewById(R.id.partfile_detail_filename);
+        mCategoryText = v.findViewById(R.id.partfile_detail_category);
+        mLinkText = v.findViewById(R.id.partfile_detail_link);
+        mDoneText = v.findViewById(R.id.partfile_detail_done);
+        mSizeText = v.findViewById(R.id.partfile_detail_size);
+        mRemainingText = v.findViewById(R.id.partfile_detail_remaining);
+        mLastSeenText = v.findViewById(R.id.partfile_detail_lastseencomplete);
+        mSourcesAvailableText = v.findViewById(R.id.partfile_detail_sources_available);
+        mSourcesActiveText = v.findViewById(R.id.partfile_detail_sources_active);
+        mSourcesA4AFText = v.findViewById(R.id.partfile_detail_sources_a4af);
+        mSourcesNotCurrentText = v.findViewById(R.id.partfile_detail_sources_notcurrent);
         return v;
     }
 

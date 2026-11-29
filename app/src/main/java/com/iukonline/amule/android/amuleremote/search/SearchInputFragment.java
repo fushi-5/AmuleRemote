@@ -39,10 +39,6 @@ import com.iukonline.amule.android.amuleremote.AmuleRemoteApplication;
 import com.iukonline.amule.android.amuleremote.BuildConfig;
 import com.iukonline.amule.android.amuleremote.R;
 
-import butterknife.ButterKnife;
-import butterknife.InjectView;
-import butterknife.OnClick;
-
 public class SearchInputFragment extends Fragment {
 
     private final static String TAG = AmuleRemoteApplication.AC_LOGTAG;
@@ -65,17 +61,17 @@ public class SearchInputFragment extends Fragment {
     
     AmuleRemoteApplication mApp;
     
-    @InjectView(R.id.search_file_name)EditText mFileNameEdit;
-    @InjectView(R.id.search_button_go) Button mGoButton;
-    @InjectView(R.id.search_layout_advanced) View mAdvancedParamsLayout;
-    @InjectView(R.id.search_search_type) Spinner mTypeSpinner;
-    @InjectView(R.id.search_file_type) Spinner mFileTypeSpinner;
-    @InjectView(R.id.search_extension) EditText mExtensionEdit;
-    @InjectView(R.id.search_min_size) EditText mMinSizeEdit;
-    @InjectView(R.id.search_min_size_dim) Spinner mMinSizeDimSpinner;
-    @InjectView(R.id.search_max_size) EditText mMaxSizeEdit;
-    @InjectView(R.id.search_max_size_dim) Spinner mMaxSizeDimSpinner;
-    @InjectView(R.id.search_availability) EditText mAvailabilityEdit;
+    EditText mFileNameEdit;
+    Button mGoButton;
+    View mAdvancedParamsLayout;
+    Spinner mTypeSpinner;
+    Spinner mFileTypeSpinner;
+    EditText mExtensionEdit;
+    EditText mMinSizeEdit;
+    Spinner mMinSizeDimSpinner;
+    EditText mMaxSizeEdit;
+    Spinner mMaxSizeDimSpinner;
+    EditText mAvailabilityEdit;
     
     MenuItem mShowAdvancedItem;
     MenuItem mHideAdvancedItem;
@@ -124,14 +120,7 @@ public class SearchInputFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         if (container == null) {
-            // We have different layouts, and in one of them this
-            // fragment's containing frame doesn't exist.  The fragment
-            // may still be created from its saved state, but there is
-            // no reason to try to create its view hierarchy because it
-            // won't be displayed.  Note this is not needed -- we could
-            // just run the code below, where we would create and return
-            // the view hierarchy; it would just never be used.
-            //return null;
+            return null;
         }
 
 
@@ -139,7 +128,17 @@ public class SearchInputFragment extends Fragment {
         View v = inflater.inflate(R.layout.frag_search_input, container, false);
         if (DEBUG) Log.d(TAG, "SearchInputFragment.onCreateView: Inflated view");
 
-        ButterKnife.inject(this, v);
+        mFileNameEdit = v.findViewById(R.id.search_file_name);
+        mGoButton = v.findViewById(R.id.search_button_go);
+        mAdvancedParamsLayout = v.findViewById(R.id.search_layout_advanced);
+        mTypeSpinner = v.findViewById(R.id.search_search_type);
+        mFileTypeSpinner = v.findViewById(R.id.search_file_type);
+        mExtensionEdit = v.findViewById(R.id.search_extension);
+        mMinSizeEdit = v.findViewById(R.id.search_min_size);
+        mMinSizeDimSpinner = v.findViewById(R.id.search_min_size_dim);
+        mMaxSizeEdit = v.findViewById(R.id.search_max_size);
+        mMaxSizeDimSpinner = v.findViewById(R.id.search_max_size_dim);
+        mAvailabilityEdit = v.findViewById(R.id.search_availability);
 
         mTypeSpinner.setAdapter(createSpinerAdapter(R.array.search_search_type_description));
         mFileTypeSpinner.setAdapter(createSpinerAdapter(R.array.search_file_type));
@@ -164,6 +163,13 @@ public class SearchInputFragment extends Fragment {
             showAdvancedParams(false);
             mTypeSpinner.setSelection((int) mApp.mSettings.getLong(AmuleRemoteApplication.AC_SETTING_SEARCH_TYPE, 0));
         }
+
+        mGoButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                doSearch();
+            }
+        });
 
         return v;
     }
@@ -218,32 +224,18 @@ public class SearchInputFragment extends Fragment {
 
     
     private void showAdvancedParams(boolean show) {
-        //mAdvancedParamsButton.setChecked(show);
         mShowAdvanced = show;
         mAdvancedParamsLayout.setVisibility(show ? View.VISIBLE : View.GONE);
         getActivity().supportInvalidateOptionsMenu();
     }
 
 
-    @OnClick (R.id.search_button_go)
     public void doSearch() {
         if (DEBUG) Log.d(TAG, "SearchInputFragment.doSearch: Fetching search parameters");
 
         SearchContainer s = new SearchContainer();
         s.mFileName = mFileNameEdit.getText().toString();
         s.mSearchType = (byte) mTypeSpinner.getSelectedItemPosition();
-
-                /* From include/tags/FileTags.h
-                // Media values for FT_FILETYPE
-                   #define ED2KFTSTR_AUDIO                 wxT("Audio")
-                   #define ED2KFTSTR_VIDEO                 wxT("Video")
-                   #define ED2KFTSTR_IMAGE                 wxT("Image")
-                   #define ED2KFTSTR_DOCUMENT              wxT("Doc")
-                   #define ED2KFTSTR_PROGRAM               wxT("Pro")
-                   #define ED2KFTSTR_ARCHIVE               wxT("Arc")      // *Mule internal use only
-                   #define ED2KFTSTR_CDIMAGE               wxT("Iso")      // *Mule internal use only
-
-                   */
 
         switch (mFileTypeSpinner.getSelectedItemPosition()) {
             case 1:

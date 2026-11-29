@@ -18,7 +18,6 @@
 package com.iukonline.amule.android.amuleremote.search;
 
 import android.content.Intent;
-import android.graphics.Insets;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -83,7 +82,7 @@ public class SearchActivity extends AppCompatActivity implements AlertDialogList
         if (DEBUG) Log.d(TAG, "SearchActivity.onCreate: Back from setContentView");
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            androidx.core.graphics.Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return WindowInsetsCompat.CONSUMED;
         });

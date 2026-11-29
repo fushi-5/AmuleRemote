@@ -33,6 +33,8 @@ import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.core.view.MenuItemCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -58,10 +60,6 @@ import com.iukonline.amule.android.amuleremote.partfile.PartFileSourceNamesFragm
 import com.iukonline.amule.ec.ECCategory;
 import com.iukonline.amule.ec.ECPartFile;
 
-import butterknife.ButterKnife;
-import butterknife.InjectView;
-import butterknife.OnClick;
-
 
 public class PartFileActivity extends AppCompatActivity implements AlertDialogListener, ClientStatusWatcher, ECPartFileWatcher, ECPartFileActionWatcher, RenameDialogContainer, RefreshingActivity {
     private final static String TAG = AmuleRemoteApplication.AC_LOGTAG;
@@ -86,7 +84,7 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
     ActionBar.Tab mTabSourceNames;
     ActionBar.Tab mTabComments;
 
-    @InjectView(R.id.partfile_fab) FloatingActionButton mFab;
+    FloatingActionButton mFab;
 
     private boolean mIsProgressShown = false;
     private boolean mNeedsRefresh = true;
@@ -98,7 +96,13 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
 
         mApp = (AmuleRemoteApplication) getApplication();
         this.setContentView(R.layout.act_partfile);
-        
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            androidx.core.graphics.Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+
         Intent i = getIntent();
         if (i != null) {
             Bundle b = i.getExtras();
@@ -143,8 +147,7 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
             mNeedsRefresh = savedInstanceState.getBoolean(BUNDLE_NEEDS_REFRESH, true);
         }
 
-
-        ButterKnife.inject(this);
+        mFab = findViewById(R.id.partfile_fab);
         mFab.setTag("PLAY");
 
         mFab.setOnClickListener(new OnClickListener() {
@@ -202,16 +205,6 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
         outState.putBoolean(BUNDLE_NEEDS_REFRESH, mNeedsRefresh);
     }
 
-    @OnClick(R.id.partfile_fab)
-    public void onFabPressed() {
-        if (mFab.getTag().equals("PAUSE")) {
-            if (DEBUG) Log.d(TAG, "PartFileActivity.mFab.onClick: Pausing parftile");
-            doPartFileAction(ECPartFileAction.PAUSE);
-        } else {
-            if (DEBUG) Log.d(TAG, "PartFileActivity.mFab.onClick: Resuming parftile");
-            doPartFileAction(ECPartFileAction.RESUME);
-        }
-    }
     
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -230,10 +223,8 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
         if (refreshItem != null) {
             if (mIsProgressShown) {
                 MenuItemCompat.setActionView(refreshItem, R.layout.part_refresh_progress);
-                //refreshItem.setActionView(R.layout.part_refresh_progress);
             } else {
                 MenuItemCompat.setActionView(refreshItem, null);
-                //refreshItem.setActionView(null);
             }
         }
         return super.onPrepareOptionsMenu(menu);
@@ -322,7 +313,6 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
         ECPartFileGetDetailsAsyncTask refreshTask = (ECPartFileGetDetailsAsyncTask) mApp.mECHelper.getNewTask(ECPartFileGetDetailsAsyncTask.class);
         refreshTask.setECPartFile(mPartFile);
         if (mApp.mECHelper.executeTask(refreshTask, TaskScheduleMode.BEST_EFFORT)) {
-            // Refresh is queued...
             mNeedsRefresh = false;
         }
             
@@ -460,13 +450,6 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
 
     
     
-    
-
-    
-
-
-
-    
     // RefreshingActivity Interface
     
     @Override
@@ -494,12 +477,6 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
             
         }
 
-        /** Constructor used each time a new tab is created.
-         * @param activity  The host Activity, used to instantiate the fragment
-         * @param tag  The identifier tag for the fragment
-         * @param clz  The fragment's Class, used to instantiate the fragment
-         */
-        
         public TabListener(Activity activity, String tag, Class<T> clz, byte[] hash) {
             mActivity = activity;
             mTag = tag;
@@ -507,26 +484,18 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
             mHash = hash;
         }
 
-        /* The following are each of the ActionBar.TabListener callbacks */
-
         public void onTabSelected(ActionBar.Tab tab, FragmentTransaction ft) {
             
             FragmentTransaction realFT = getFT(ft);
             
             
-            // Check if the fragment is already initialized
             if (mFragment == null) {
-                // If not, instantiate and add it to the activity
                 mFragment = Fragment.instantiate(mActivity, mClass.getName());
                 Bundle b = new Bundle();
                 b.putByteArray(BUNDLE_PARAM_HASH, mHash);
                 mFragment.setArguments(b);
-                //realFT.add(R.id.partfile_tabcontent, mFragment, mTag);
-                
-                // http://stackoverflow.com/questions/9083747/android-ics-actionbar-tabs-orientation-change
                 realFT.replace(R.id.partfile_tabcontent, mFragment, mTag);
             } else {
-                // If it exists, simply attach it in order to show it
                 realFT.attach(mFragment);
             }
             
@@ -535,7 +504,6 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
 
         public void onTabUnselected(ActionBar.Tab tab, FragmentTransaction ft) {
             if (mFragment != null) {
-                // Detach the fragment, because another one is being attached
                 FragmentTransaction realFT = getFT(ft);
                 realFT.detach(mFragment);
                 if (ft == null) realFT.commit();
@@ -544,7 +512,6 @@ public class PartFileActivity extends AppCompatActivity implements AlertDialogLi
 
         @Override
         public void onTabReselected(ActionBar.Tab tab, FragmentTransaction ft) {
-            // Do nothing
         }
     }
 
