@@ -217,13 +217,17 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
     }
 
     private void showNavigation() {
-        mActionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST);
-        mActionBar.setTitle("");
+        if (mActionBar != null) {
+            mActionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_LIST);
+            mActionBar.setTitle("");
+        }
     }
 
     private void hideNavigation() {
-        mActionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_STANDARD);
-        mActionBar.setTitle(R.string.app_name);
+        if (mActionBar != null) {
+            mActionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_STANDARD);
+            mActionBar.setTitle(R.string.app_name);
+        }
     }
 
     @Override
@@ -247,8 +251,10 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
                 }
                 showNavigation();
                 mNavigationAdapter.setSelectedServer(selectedServer);
-                mActionBar.setSelectedNavigationItem(selectedServer);
-                mActionBar.setListNavigationCallbacks(mNavigationAdapter, mNavigationListener);
+                if (mActionBar != null) {
+                    mActionBar.setSelectedNavigationItem(selectedServer);
+                    mActionBar.setListNavigationCallbacks(mNavigationAdapter, mNavigationListener);
+                }
             } else {
                 hideNavigation();
             }
@@ -295,7 +301,9 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
         mCatId = catId;
         if (mNavigationAdapter != null) {
             int catPos = mNavigationAdapter.findCategoryById(catId);
-            mActionBar.setSelectedNavigationItem(catPos);
+            if (mActionBar != null) {
+                mActionBar.setSelectedNavigationItem(catPos);
+            }
         }
         mDlQueueFragment.filterDlQueueByCategory(catId);
     }
@@ -671,7 +679,9 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
         mNavigationAdapter.cleanCategories();
         mNavigationAdapter.addCategories(newCategoryList);
         mNavigationAdapter.addCategory(new ECCategory(getResources().getString(R.string.cat_all_files), null, null, (byte) 0, (byte) 0));
-        mActionBar.setListNavigationCallbacks(mNavigationAdapter, mNavigationListener);
+        if (mActionBar != null) {
+            mActionBar.setListNavigationCallbacks(mNavigationAdapter, mNavigationListener);
+        }
         filterDlQueueByCategory(mCatId);
     }
 

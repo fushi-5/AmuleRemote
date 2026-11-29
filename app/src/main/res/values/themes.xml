@@ -20,7 +20,7 @@
     <style name="Theme.AmuleRemote" parent="@style/Theme.Base.AmuleRemote">
     </style>
 
-    <style name="Theme.Base.AmuleRemote" parent="@style/Theme.AppCompat.DayNight.NoActionBar">
+    <style name="Theme.Base.AmuleRemote" parent="@style/Theme.AppCompat.DayNight.DarkActionBar">
 
         <item name="alertDialogTheme">@style/Theme.AmuleRemote.AlertDialog</item>
 
@@ -35,8 +35,12 @@
 
 	</style>
 
+    <style name="Theme.AmuleRemote.NoActionBar" parent="@style/Theme.AmuleRemote">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
 
-  <style name="Theme.AmuleRemote.Settings" parent="@style/Theme.AmuleRemote">
+  <style name="Theme.AmuleRemote.Settings" parent="@style/Theme.AmuleRemote.NoActionBar">
   </style>
 
   <style name="Theme.AmuleRemote.AlertDialog" parent="@style/Theme.AppCompat.DayNight.Dialog.Alert">
