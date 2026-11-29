@@ -8,7 +8,7 @@
   ~ (at your option) any later version.
   ~
   ~ This program is distributed in the hope that it will be useful,
-  ~ but WITHOUT ANY WARRANTY; even the implied warranty of
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
@@ -21,7 +21,8 @@
   xmlns:app="http://schemas.android.com/apk/res-auto"
   android:orientation="vertical"
   android:layout_width="match_parent"
-  android:layout_height="match_parent">
+  android:layout_height="match_parent"
+  android:fitsSystemWindows="true">
 
 
         <FrameLayout
@@ -31,7 +32,7 @@
         </FrameLayout>
 
 
-        <android.support.design.widget.FloatingActionButton
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/partfile_fab"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
