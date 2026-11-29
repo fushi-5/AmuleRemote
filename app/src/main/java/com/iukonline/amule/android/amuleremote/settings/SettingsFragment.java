@@ -18,24 +18,24 @@
 package com.iukonline.amule.android.amuleremote.settings;
 
 
-import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.Preference;
-import android.preference.PreferenceCategory;
-import android.preference.PreferenceGroup;
-import android.preference.PreferenceManager;
-import android.preference.PreferenceScreen;
 import android.util.Log;
 
-import com.github.machinarius.preferencefragment.PreferenceFragment;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceManager;
+import androidx.preference.PreferenceScreen;
+
 import com.iukonline.amule.android.amuleremote.AmuleRemoteApplication;
 import com.iukonline.amule.android.amuleremote.BuildConfig;
 import com.iukonline.amule.android.amuleremote.R;
 import com.iukonline.amule.android.amuleremote.helpers.SettingsHelper;
 
-public class SettingsFragment extends PreferenceFragment implements SharedPreferences.OnSharedPreferenceChangeListener {
+public class SettingsFragment extends PreferenceFragmentCompat implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     private final static String TAG = AmuleRemoteApplication.AC_LOGTAG;
     private final static boolean DEBUG = BuildConfig.DEBUG;
@@ -44,27 +44,26 @@ public class SettingsFragment extends PreferenceFragment implements SharedPrefer
 
     private SettingsHelper mSettingsHelper;
     private PreferenceCategory mServerCategory;
-    private Activity mActivity;
     private AmuleRemoteApplication mApp;
 
-    private PreferenceGroup mPrefGroup;
+    private PreferenceScreen mPrefGroup;
 
     @Override
-    public void onAttach(Activity activity) {
-        super.onAttach(activity);
-        mActivity = activity;
-        mApp = (AmuleRemoteApplication) activity.getApplication();
-
-
-        mSettingsHelper = new SettingsHelper(mApp.mSettings);
-
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        mApp = (AmuleRemoteApplication) context.getApplicationContext();
     }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        addPreferencesFromResource(R.xml.settings);
-        PreferenceManager.setDefaultValues(mApp, R.xml.settings, false);
+        mSettingsHelper = new SettingsHelper(mApp.mSettings);
+    }
+
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        setPreferencesFromResource(R.xml.settings, rootKey);
+        PreferenceManager.setDefaultValues(requireContext(), R.xml.settings, false);
         mPrefGroup = getPreferenceScreen();
 
         setPreferenceSummary(AmuleRemoteApplication.AC_SETTING_AUTOREFRESH_INTERVAL, mApp.mSettings.getString(AmuleRemoteApplication.AC_SETTING_AUTOREFRESH_INTERVAL, ""));
@@ -77,13 +76,13 @@ public class SettingsFragment extends PreferenceFragment implements SharedPrefer
         super.onResume();
         mSettingsHelper.refreshServerList();
         refreshServerCategory();
-        mPrefGroup.getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
+        getPreferenceManager().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        mPrefGroup.getSharedPreferences().unregisterOnSharedPreferenceChangeListener(this);
+        getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(this);
     }
 
     private void refreshServerCategory() {
@@ -92,21 +91,21 @@ public class SettingsFragment extends PreferenceFragment implements SharedPrefer
         mServerCategory.removeAll();
 
         for (int i = 0; i < mSettingsHelper.getServerCount(); i++) {
-            PreferenceScreen serverPreference = getPreferenceManager().createPreferenceScreen(mActivity);
+            PreferenceScreen serverPreference = getPreferenceManager().createPreferenceScreen(requireContext());
             SettingsHelper.ServerSettings serverSettings = mSettingsHelper.getServerSettings(i);
             serverPreference.setKey("server_edit_" + i);
             serverPreference.setTitle(serverSettings.name);
             serverPreference.setSummary(serverSettings.host + ":" + serverSettings.port);
-            Intent serverSettingsIntent = new Intent(getActivity(), ServerSettingsActivity.class);
+            Intent serverSettingsIntent = new Intent(requireContext(), ServerSettingsActivity.class);
             serverSettingsIntent.putExtra(ServerSettingsActivity.BUNDLE_PARAM_SERVER_INDEX, i);
             serverPreference.setIntent(serverSettingsIntent);
             mServerCategory.addPreference(serverPreference);
         }
 
-        PreferenceScreen addServer = getPreferenceManager().createPreferenceScreen(mActivity);
+        PreferenceScreen addServer = getPreferenceManager().createPreferenceScreen(requireContext());
         addServer.setKey("server_add");
         addServer.setTitle(R.string.settings_label_server_add);
-        Intent serverSettingsIntent = new Intent(getActivity(), ServerSettingsActivity.class);
+        Intent serverSettingsIntent = new Intent(requireContext(), ServerSettingsActivity.class);
         addServer.setIntent(serverSettingsIntent);
         mServerCategory.addPreference(addServer);
     }

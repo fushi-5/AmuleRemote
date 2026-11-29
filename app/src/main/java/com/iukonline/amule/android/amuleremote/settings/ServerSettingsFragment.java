@@ -18,19 +18,21 @@
 package com.iukonline.amule.android.amuleremote.settings;
 
 
-import android.app.Activity;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.preference.Preference;
-import android.preference.PreferenceGroup;
 import android.util.Log;
 
-import com.github.machinarius.preferencefragment.PreferenceFragment;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceScreen;
+
 import com.iukonline.amule.android.amuleremote.AmuleRemoteApplication;
 import com.iukonline.amule.android.amuleremote.BuildConfig;
 import com.iukonline.amule.android.amuleremote.R;
 
-public class ServerSettingsFragment extends PreferenceFragment implements SharedPreferences.OnSharedPreferenceChangeListener {
+public class ServerSettingsFragment extends PreferenceFragmentCompat implements SharedPreferences.OnSharedPreferenceChangeListener {
 
     private final static String TAG = AmuleRemoteApplication.AC_LOGTAG;
     private final static boolean DEBUG = BuildConfig.DEBUG;
@@ -56,10 +58,10 @@ public class ServerSettingsFragment extends PreferenceFragment implements Shared
     }
 
     @Override
-    public void onAttach(Activity activity) {
-        super.onAttach(activity);
-        mApp = (AmuleRemoteApplication) activity.getApplication();
-        mContainer = (ServerSettingsFragmentContainer) activity;
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        mApp = (AmuleRemoteApplication) context.getApplicationContext();
+        mContainer = (ServerSettingsFragmentContainer) requireActivity();
     }
 
     @Override
@@ -71,14 +73,16 @@ public class ServerSettingsFragment extends PreferenceFragment implements Shared
         Bundle args = getArguments();
         if (args != null) mServerIndex = args.getInt(ServerSettingsActivity.BUNDLE_PARAM_SERVER_INDEX, -1);
 
-        initializeGUI();
-
         if (DEBUG) Log.d(TAG, "ServerSettingsFragment.onCreate: END");
     }
 
-    private void initializeGUI() {
-        addPreferencesFromResource(R.xml.server_settings);
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        setPreferencesFromResource(R.xml.server_settings, rootKey);
+        initializeGUI();
+    }
 
+    private void initializeGUI() {
         mPrefGroup = getPreferenceScreen();
         if (mServerIndex >= 0) {
             mPrefGroup.removePreference(mPrefGroup.findPreference("server_create"));
@@ -105,7 +109,7 @@ public class ServerSettingsFragment extends PreferenceFragment implements Shared
         if (DEBUG) Log.d(TAG, "ServerSettingsFragment.onResume: BEGIN");
 
         super.onResume();
-        mPrefGroup.getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
+        getPreferenceManager().getSharedPreferences().registerOnSharedPreferenceChangeListener(this);
 
         if (DEBUG) Log.d(TAG, "ServerSettingsFragment.onResume: END");
     }
@@ -115,14 +119,14 @@ public class ServerSettingsFragment extends PreferenceFragment implements Shared
         if (DEBUG) Log.d(TAG, "ServerSettingsFragment.onPause: BEGIN");
 
         super.onPause();
-        mPrefGroup.getSharedPreferences().unregisterOnSharedPreferenceChangeListener(this);
+        getPreferenceManager().getSharedPreferences().unregisterOnSharedPreferenceChangeListener(this);
 
         if (DEBUG) Log.d(TAG, "ServerSettingsFragment.onPause: END");
     }
 
     @Override
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
-        setPreferenceSummary(key,sharedPreferences.getString(key, ""));
+        setPreferenceSummary(key, sharedPreferences.getString(key, ""));
 
     }
 
