@@ -39,6 +39,8 @@ import android.widget.TextView;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.core.view.MenuItemCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -140,6 +142,12 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
         if (DEBUG) Log.d(TAG, "DlQueueActivity.onCreate: Calling setContentView");
         setContentView(R.layout.act_dlqueue);
         if (DEBUG) Log.d(TAG, "DlQueueActivity.onCreate: back from setContentView");
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content), (v, insets) -> {
+            androidx.core.graphics.Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         mTextDlRate = findViewById(R.id.main_dl_rate);
         mTextUlRate = findViewById(R.id.main_ul_rate);
