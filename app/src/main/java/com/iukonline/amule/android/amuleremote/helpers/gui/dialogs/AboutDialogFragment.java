@@ -82,9 +82,10 @@ public class AboutDialogFragment extends AlertDialogFragment {
 
         
         View aboutView = getActivity().getLayoutInflater().inflate(R.layout.about_dialog, null);
-        ((TextView) aboutView.findViewById(R.id.about_dialog_appname)).setText(getString(R.string.app_name) + " " + mVersionName);
+        ((TextView) aboutView.findViewById(R.id.about_dialog_appname)).setText("aMule Remote 1.0.0");
         
         String newReleaseNotes = "aMule Remote 1.0.0\n" +
+            "- Full support for aMule 2.3.3 / 2.4\n" +
             "- Removed all ads and tracking SDKs\n" +
             "- Migrated to AndroidX and Android 15 (SDK 35)\n" +
             "- Fixed edge-to-edge UI and status bar overlaps\n" +
@@ -92,7 +93,11 @@ public class AboutDialogFragment extends AlertDialogFragment {
             "- Updated Help link to GitHub repository\n\n" +
             mReleaseNotes;
         
-        String fullText = newReleaseNotes + "\n\n" + getString(R.string.about_dialog_mod_credit);
+        String fullText = "Maintained by fushi-5 - GNU GPL v3\n" +
+            "https://github.com/fushi-5/aMuleRemote\n\n" +
+            "Release notes:\n\n" +
+            newReleaseNotes;
+        
         ((TextView) aboutView.findViewById(R.id.about_dialog_release_notes)).setText(fullText);
         builder.setView(aboutView);
 
