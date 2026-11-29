@@ -736,7 +736,7 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
             }
             holder.mNavText.setText(item.getNavigationText());
             if (item.isCategory()) {
-                holder.mNavText.setTextSize(getResources().getDimension(R.dimen.abc_text_size_small_material));
+                holder.mNavText.setTextSize(getResources().getDimension(androidx.appcompat.R.dimen.abc_text_size_small_material));
                 holder.mNavCatBox.setVisibility(View.VISIBLE);
 
                 if (holder.mNavCatBox.getDrawable() != null) {
@@ -754,7 +754,7 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
                 if (backgroundGradient != null) backgroundGradient.setColor(Color.rgb((int) r, (int) g, (int) b));*/
             } else {
                 holder.mNavCatBox.setVisibility(View.GONE);
-                holder.mNavText.setTextSize(getResources().getDimension(R.dimen.abc_text_size_subhead_material));
+                holder.mNavText.setTextSize(getResources().getDimension(androidx.appcompat.R.dimen.abc_text_size_subhead_material));
             }
             return convertView;
         }

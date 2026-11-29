@@ -277,4 +277,56 @@ public class SearchInputFragment extends Fragment {
         long availability;
         try {
             minSize = Long.parseLong(mMinSizeEdit.getEditableText().toString());
-            for (int i = 0; i
+            for (int i = 0; i < mMinSizeDimSpinner.getSelectedItemPosition(); i++) {
+                minSize *= 1024;
+            }
+            s.mMinSize = minSize;
+        } catch (NumberFormatException e) {
+            // ignore
+        }
+
+        try {
+            maxSize = Long.parseLong(mMaxSizeEdit.getEditableText().toString());
+            for (int i = 0; i < mMaxSizeDimSpinner.getSelectedItemPosition(); i++) {
+                maxSize *= 1024;
+            }
+            s.mMaxSize = maxSize;
+        } catch (NumberFormatException e) {
+            // ignore
+        }
+
+        try {
+            availability = Long.parseLong(mAvailabilityEdit.getEditableText().toString());
+            s.mAvailability = availability;
+        } catch (NumberFormatException e) {
+            // ignore
+        }
+
+        if (DEBUG) Log.d(TAG, "SearchInputFragment.doSearch: Starting search");
+        ((SearchInputFragmentContainer) getActivity()).startSearch(s);
+    }
+
+    private void setInputFields(String fileName, int searchType, int fileType, String extension, String minSize, int minSizeDim, String maxSize, int maxSizeDim, String availability) {
+        if (fileName != null) mFileNameEdit.setText(fileName);
+        if (searchType >= 0) mTypeSpinner.setSelection(searchType);
+        if (fileType >= 0) mFileTypeSpinner.setSelection(fileType);
+        if (extension != null) mExtensionEdit.setText(extension);
+        if (minSize != null) mMinSizeEdit.setText(minSize);
+        if (minSizeDim >= 0) mMinSizeDimSpinner.setSelection(minSizeDim);
+        if (maxSize != null) mMaxSizeEdit.setText(maxSize);
+        if (maxSizeDim >= 0) mMaxSizeDimSpinner.setSelection(maxSizeDim);
+        if (availability != null) mAvailabilityEdit.setText(availability);
+    }
+
+    private void setInputFields(String fileName) {
+        if (fileName != null) mFileNameEdit.setText(fileName);
+        mTypeSpinner.setSelection(0);
+        mFileTypeSpinner.setSelection(0);
+        mExtensionEdit.setText("");
+        mMinSizeEdit.setText("");
+        mMinSizeDimSpinner.setSelection(0);
+        mMaxSizeEdit.setText("");
+        mMaxSizeDimSpinner.setSelection(0);
+        mAvailabilityEdit.setText("");
+    }
+}
