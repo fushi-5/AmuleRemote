@@ -14,7 +14,7 @@
   ~ GNU General Public License for more details.
   ~ 
   ~ You should have received a copy of the GNU General Public License
-  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>
+  ~ along with this program.  If not, see <http://www.gnu.org/licenses/>.
   -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
@@ -64,13 +64,6 @@
             android:name=".search.SearchDetailsActivity"
             android:exported="false"
             android:parentActivityName=".search.SearchActivity" />
-        <activity
-            android:name="org.acra.CrashReportDialog"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:finishOnTaskLaunch="true"
-            android:launchMode="singleInstance"
-            android:theme="@android:style/Theme.Dialog" />
         <activity
             android:name=".settings.SettingsActivity"
             android:exported="false"
