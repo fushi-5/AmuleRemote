@@ -63,6 +63,12 @@ android {
             applicationId "com.iukonline.amule.android.amuleremote"
         }
     }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all {
+            outputFileName = 'aMuleRemote-2.3.3-2.4.apk'
+        }
+    }
 }
 
 def getDate() {
