@@ -46,8 +46,6 @@ import com.iukonline.amule.ec.fake.ECClientFake;
 import com.iukonline.amule.ec.v203.ECClientV203;
 import com.iukonline.amule.ec.v204.ECClientV204;
 
-import org.acra.ACRA;
-
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -488,7 +486,6 @@ public class ECHelper {
         }
         
         if (mECClient != null) {
-            if (Flavor.ACRA_ENABLED) ACRA.getErrorReporter().putCustomData("ServerVersion", mECClient.getServerVersion());
             // TBV: Can be removed? setClientStale(false);
         }
         return mECClient;
