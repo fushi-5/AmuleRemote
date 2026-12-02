@@ -39,13 +39,6 @@ import com.iukonline.amule.android.amuleremote.search.SearchContainer;
 import com.iukonline.amule.ec.ECPartFile.ECPartFileComparator;
 import com.iukonline.amule.ec.ECSearchFile;
 
-import org.acra.ACRA;
-import org.acra.ReportField;
-import org.acra.ReportingInteractionMode;
-import org.acra.annotation.ReportsCrashes;
-import org.acra.sender.HttpSender.Method;
-import org.acra.sender.HttpSender.Type;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -56,46 +49,6 @@ import java.util.TimerTask;
 
 import de.keyboardsurfer.android.widget.crouton.Crouton;
 import de.keyboardsurfer.android.widget.crouton.Style;
-
-
-@ReportsCrashes(formKey = "",
-                httpMethod = Method.PUT,
-                reportType = Type.JSON,
-                formUri = "http://amuleremote.iriscouch.com/acra-amuleremote/_design/acra-storage/_update/report",
-                formUriBasicAuthLogin = "amuleremote-reporter",
-                formUriBasicAuthPassword = "** REMOVED **",
-                //formKey = "** REMOVED **",
-                mode = ReportingInteractionMode.DIALOG,
-                customReportContent = {
-                    ReportField.APP_VERSION_CODE,
-                    ReportField.APP_VERSION_NAME,
-                    ReportField.PACKAGE_NAME,
-                    ReportField.BUILD,
-                    ReportField.REPORT_ID,
-                    ReportField.PHONE_MODEL,
-                    ReportField.BRAND,
-                    ReportField.PRODUCT,
-                    ReportField.ANDROID_VERSION,
-                    ReportField.DISPLAY,
-                    ReportField.USER_COMMENT,
-                    ReportField.USER_APP_START_DATE,
-                    ReportField.USER_CRASH_DATE,
-                    ReportField.STACK_TRACE,
-                    ReportField.CUSTOM_DATA,
-                    ReportField.DROPBOX,
-                    ReportField.LOGCAT,
-                    ReportField.INITIAL_CONFIGURATION,
-                    ReportField.CRASH_CONFIGURATION,
-                    ReportField.INSTALLATION_ID
-                },
-                logcatArguments = { "-t", "500", "-v", "time", "aMuleRemote:D", "*:S" },
-                additionalDropBoxTags = { "aMuleRemote" },
-                resToastText = R.string.crash_toast_text,
-                resDialogText = R.string.crash_dialog_text,
-                resDialogTitle = R.string.crash_dialog_title,
-                resDialogCommentPrompt = R.string.crash_dialog_comment_prompt,
-                resDialogOkToast = R.string.crash_dialog_ok_toast
-)
 
 
 public class AmuleRemoteApplication extends Application {
@@ -329,8 +282,6 @@ public class AmuleRemoteApplication extends Application {
 
     @Override
     public void onCreate() {
-
-        if (Flavor.ACRA_ENABLED) ACRA.init(this);
 
         super.onCreate();
 
