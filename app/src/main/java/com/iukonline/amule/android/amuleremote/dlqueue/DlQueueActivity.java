@@ -323,8 +323,6 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
     protected void showPostResumeDialog() {
         if (mApp.showWhatsNew(mFragManager)) return;
         
-        // SHOW TOOLTIPS
-        
         if (! mServerConfigured) {
             if (mFragManager.findFragmentByTag(TAG_DIALOG_NO_SERVER) == null) {
                 if (DEBUG) Log.d(TAG, "DlQueueActivity.showPostResumeDialog: no server configured - showing dialog");
@@ -348,15 +346,6 @@ public class DlQueueActivity extends AppCompatActivity implements AlertDialogLis
             return;
         }
         
-        if (mFragManager.findFragmentByTag(TAG_DIALOG_TOOLTIP) == null) {
-            TooltipDialogFragment tooltip = mTooltipHelper.getNextTooltipDialog();
-            if (tooltip != null) {
-                tooltip.show(mFragManager, TAG_DIALOG_TOOLTIP);
-            }
-        } else {
-            return;
-        }
-
         mApp.mUpdateChecker.registerUpdatesWatcher(this);
         
     }
